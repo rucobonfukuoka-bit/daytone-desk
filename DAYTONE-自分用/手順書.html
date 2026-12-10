@@ -1,0 +1,50 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DAYTONE はじめてガイド</title><style>body{font:16px/1.8 system-ui,"Yu Gothic UI",sans-serif;max-width:760px;margin:auto;padding:24px;color:#222}h2{margin-top:2em;border-bottom:2px solid #ccc}li{margin:.7em 0}li span{color:#356070;font-size:.93em}code{background:#eef1f0;padding:1px 5px;overflow-wrap:anywhere}</style>
+<h1>DAYTONE はじめてガイド</h1>
+<p>上から順に進めます。□を一つずつ確認してください。②以降は、①で試して問題がなければ進みます。</p>
+
+<h2>① パソコンで試す（公開不要）</h2>
+<ol>
+<li><b>「パソコンで試す.html」をダブルクリック</b>します（Edge か Chrome）。<br><span>確認：左上に DAYTONE、その下に「サンプル案件」と出ます。出ない場合は右上付近の「サンプルを見る」を押します。</span></li>
+<li>下の<b>「タスク追加」</b>を押し、タスク名に「練習」と入力して<b>「追加する」</b>。<br><span>確認：「今日のタスク」の「一覧」を押すと「練習」があります。</span></li>
+<li>一覧の「練習」の左にある<b>□</b>を押します。<br><span>確認：✓が付き、「本日完了」に移ります。右上の×で閉じます。</span></li>
+<li>丸いダイヤルの<b>「25分集中する」</b>を押します。<br><span>確認：25:00 から数字が減ります。</span></li>
+<li>1分ほど待って<b>「終了して記録」</b>を押します。<br><span>確認：「今日の集中記録」のセッションが1回増えます。</span></li>
+<li><b>「外観」</b>を押します。<br><span>確認：「黒コンクリート」が選ばれています。</span></li>
+<li>同じ画面の下の<b>「天気の地域」</b>で、都道府県と地域を選びます（最初は福岡県・筑後地方）。<br><span>確認：右上の地域名と天気が変わります。天気の文字を押すと気象庁の予報（福岡県全体のページ）が開きます。インターネット接続が必要です。</span></li>
+</ol>
+<p>このファイルでは音楽の再生とGoogle連携は使えません。公開後に確認します。サンプル案件で追加したタスクは翌日に消えます。</p>
+
+<h2>② 公開する（GitHub Pages・HTTPS）</h2>
+<p><b>公開すると、URLを知っている人は誰でも画面とプログラムを見られます。</b>入力したタスクや予定は公開されず、各端末のブラウザ内に残ります。パスワードや秘密の値はファイルに書かないでください。</p>
+<ol>
+<li>github.com でアカウントを作るかログインします（パスワードはご自身で入力）。</li>
+<li>右上の<b>＋ → New repository</b>。Repository name に <code>daytone-desk</code>、<b>Public</b> を選び、Add README をオン → <b>Create repository</b>。</li>
+<li><b>Add file → Upload files</b>。パソコンで「01_公開用」フォルダーを開き、<b>中身をすべて選んで（Ctrl+A）画面へドラッグ</b>します → <b>Commit changes</b>。<br><span>確認：一覧の一番上の階層に index.html と api フォルダーが並んでいます。</span></li>
+<li><b>Settings → Pages</b>。Source は Deploy from a branch、Branch は <b>main</b> と <b>/(root)</b> → <b>Save</b>。</li>
+<li>数分待って同じ画面を再読み込みし、<b>Visit site</b> を押します。<br><span>確認：URLが https:// で始まり、DAYTONEが表示されます。</span></li>
+</ol>
+
+<h2>③ ホーム画面に追加（iPad・iPhone）</h2>
+<ol>
+<li><b>Safari</b> で公開URLを開きます。</li>
+<li><b>共有ボタン</b>（四角から上向き矢印。iPhoneでは「…」の中にある場合があります）を押します。</li>
+<li><b>「ホーム画面に追加」</b>。「Webアプリとして開く」が出たらオン → <b>「追加」</b>。</li>
+<li>ホーム画面の DAYTONE アイコンから開きます。<br><span>確認：Safariのアドレス欄がない状態で開きます。縦と横の両方に回して確認します。</span></li>
+</ol>
+<p>タスクや設定は端末ごとの保存で、パソコン・iPad・iPhoneの間では同期されません。Safariとホーム画面版も別々になることがあるため、普段使うホーム画面版で入力してください。端末をまたいで使う場合は④のGoogle連携を使います。</p>
+
+<h2>④ Google連携（希望する場合だけ）</h2>
+<p>URLが <code>https://ユーザー名.github.io/daytone-desk/</code> の場合、<b>承認済みのJavaScript生成元</b>は <code>https://ユーザー名.github.io</code> です（最後の /daytone-desk/ は付けません）。</p>
+<ol>
+<li>console.cloud.google.com でプロジェクト「DAYTONE」を作ります。</li>
+<li>同じプロジェクトで <b>Google Calendar API</b> と <b>Google Tasks API</b> を「有効にする」。</li>
+<li><b>Google Auth Platform → ブランディング</b>でアプリ名と連絡先を登録。<b>対象</b>は個人Gmailなら「外部」にし、テストユーザーに自分のアドレスを追加。</li>
+<li><b>データアクセス</b>で次の2つを追加：<br><code>https://www.googleapis.com/auth/calendar.readonly</code><br><code>https://www.googleapis.com/auth/tasks</code></li>
+<li><b>クライアント → クライアントを作成 → ウェブ アプリケーション</b>。承認済みのJavaScript生成元に上の値を登録し、<b>クライアントID</b>（.apps.googleusercontent.com で終わる公開の値）を控えます。<b>クライアントシークレットは使いません。</b></li>
+<li>GitHubで <code>api/config</code> を開き、鉛筆アイコンで次の1行にして保存：<br><code>{"googleClientId":"控えたクライアントID"}</code></li>
+<li>数分後、DAYTONEの<b>「Google連携」→「Googleアカウントを接続」</b>。<br><span>確認：上部が「Google · 最終更新」になり、今日の予定が出ます。確認用タスクを追加・完了し、Google ToDo リスト側にも反映されるか見ます。</span></li>
+</ol>
+<p>接続は長く保存されません。ページを開き直したときや約1時間後は、もう一度接続してください。</p>
+
+<h2>別の工程</h2>
+<p>「ChatGPTの進捗」は今回は接続していません。欄が不要なら「外観」で非表示にできます。</p>
